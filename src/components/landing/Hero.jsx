@@ -1,7 +1,7 @@
 import React from 'react';
 import { MousePointer2, ChevronRight, Cpu, Shield, Globe, Box } from 'lucide-react';
 
-const Hero = () => {
+const Hero = ({ onNavigate }) => {
   return (
     <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -27,11 +27,18 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <button className="bg-[#FF9F1C] hover:bg-[#e08b16] text-black px-8 py-4 font-bold uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate?.('signup')}
+              className="bg-[#FF9F1C] hover:bg-[#e08b16] text-black px-8 py-4 font-bold uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2"
+            >
               Start Diagramming
               <MousePointer2 size={18} />
             </button>
-            <button className="bg-transparent hover:bg-white/5 border border-[#444] text-white px-8 py-4 font-bold uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2">
+            <button
+              type="button"
+              className="bg-transparent hover:bg-white/5 border border-[#444] text-white px-8 py-4 font-bold uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2"
+            >
               View Documentation
               <ChevronRight size={18} />
             </button>
